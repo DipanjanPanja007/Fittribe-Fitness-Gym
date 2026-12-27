@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # The Warehouse GYM
 
 `client/` public website + admin panel (React, Vite). `server/` API (Express, MongoDB). Both are ES modules.
@@ -80,3 +81,7 @@ and the website hides an ended offer by itself.
 
 ## Handover
 See `HANDOVER.md` for everything a new chat or developer needs to reuse this project with a new public UI.
+=======
+# Fittribe-Fitness-Gym
+Gym Websiite
+>>>>>>> 8590f3038e700511707e4764220f0ebcf7dfbeec
