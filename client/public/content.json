@@ -1,0 +1,281 @@
+{
+ "brand": {
+  "name": "Fittribe Fitness Gym",
+  "tagline": "Your neighbourhood gym in Haripal",
+  "motto": "",
+  "badges": "LGBTQ+ friendly, Women-owned"
+ },
+ "contact": {
+  "phone": "08777729498",
+  "phoneDisplay": "087777 29498",
+  "whatsapp": "918777729498",
+  "address": "Gopinagar Main Road, Khamarchandi, Haripal, West Bengal 712405",
+  "lat": 22.8333548,
+  "lng": 88.1170196,
+  "mapLink": "https://maps.app.goo.gl/G8Ji2PyMSo8Vsnad9"
+ },
+ "rating": {
+  "value": 4.8,
+  "count": 13
+ },
+ "plans": [
+  {
+   "name": "Monthly",
+   "price": "₹800",
+   "per": "per month",
+   "perks": [
+    "Gym floor access",
+    "Trainer guidance",
+    "Basic workout plan"
+   ],
+   "popular": false
+  },
+  {
+   "name": "Quarterly",
+   "price": "₹2,100",
+   "per": "for 3 months",
+   "perks": [
+    "Everything in Monthly",
+    "Personal workout plan",
+    "Monthly progress check"
+   ],
+   "popular": true
+  },
+  {
+   "name": "Yearly",
+   "price": "₹7,500",
+   "per": "per year",
+   "perks": [
+    "Everything in Quarterly",
+    "Diet guidance",
+    "Lowest monthly cost"
+   ],
+   "popular": false
+  }
+ ],
+ "plansNote": "Sample prices. Please confirm at the gym.",
+ "reviews": [],
+ "gallery": [],
+ "social": {
+  "facebook": "",
+  "instagram": ""
+ },
+ "trainers": [
+  {
+   "name": "Sample Trainer 1",
+   "role": "Strength coach",
+   "bio": "Helps you lift with good form."
+  },
+  {
+   "name": "Sample Trainer 2",
+   "role": "Cardio and fat-loss coach",
+   "bio": "Builds stamina step by step."
+  },
+  {
+   "name": "Sample Trainer 3",
+   "role": "Beginner coach",
+   "bio": "Guides your first weeks in the gym."
+  }
+ ],
+ "timetable": [
+  {
+   "day": "Monday",
+   "time": "7:00 AM",
+   "className": "Strength basics"
+  },
+  {
+   "day": "Monday",
+   "time": "6:00 PM",
+   "className": "Cardio circuit"
+  },
+  {
+   "day": "Wednesday",
+   "time": "7:00 AM",
+   "className": "Functional training"
+  },
+  {
+   "day": "Wednesday",
+   "time": "6:00 PM",
+   "className": "Core and abs"
+  },
+  {
+   "day": "Friday",
+   "time": "7:00 AM",
+   "className": "Full body"
+  },
+  {
+   "day": "Saturday",
+   "time": "5:00 PM",
+   "className": "Mobility and stretching"
+  }
+ ],
+ "timezone": "Asia/Kolkata",
+ "schedule": [
+  {
+   "day": "Mon",
+   "open": "06:00",
+   "close": "11:00",
+   "open2": "15:00",
+   "close2": "22:00",
+   "closed": false
+  },
+  {
+   "day": "Tue",
+   "open": "06:00",
+   "close": "11:00",
+   "open2": "15:30",
+   "close2": "21:30",
+   "closed": false
+  },
+  {
+   "day": "Wed",
+   "open": "06:00",
+   "close": "11:00",
+   "open2": "15:30",
+   "close2": "22:00",
+   "closed": false
+  },
+  {
+   "day": "Thu",
+   "open": "06:00",
+   "close": "11:00",
+   "open2": "15:00",
+   "close2": "22:00",
+   "closed": false
+  },
+  {
+   "day": "Fri",
+   "open": "06:00",
+   "close": "11:00",
+   "open2": "15:00",
+   "close2": "22:00",
+   "closed": false
+  },
+  {
+   "day": "Sat",
+   "open": "06:00",
+   "close": "11:00",
+   "open2": "15:00",
+   "close2": "22:00",
+   "closed": false
+  },
+  {
+   "day": "Sun",
+   "open": "",
+   "close": "",
+   "closed": true
+  }
+ ],
+ "offer": {
+  "enabled": true,
+  "text": "Open Monday to Saturday, morning and evening",
+  "ctaLabel": ""
+ },
+ "about": {
+  "heading": "Train close to home",
+  "text": "Find us on Gopinagar Main Road, Haripal. Whether you are just starting or already training, come in the morning or evening and work at your own pace."
+ },
+ "facilities": [
+  {
+   "name": "Strength machines",
+   "desc": "Machines for every major muscle group."
+  },
+  {
+   "name": "Free weights",
+   "desc": "Dumbbells, barbells and plates."
+  },
+  {
+   "name": "Cardio area",
+   "desc": "Warm up and build stamina."
+  },
+  {
+   "name": "Functional training",
+   "desc": "Room for bodyweight and core work."
+  },
+  {
+   "name": "Beginner guidance",
+   "desc": "Help with form and a starting plan."
+  },
+  {
+   "name": "Online and on-site",
+   "desc": "Train at the gym or join online classes."
+  },
+  {
+   "name": "Free Wi-Fi",
+   "desc": "Stay connected during your visit."
+  },
+  {
+   "name": "Restroom and shower",
+   "desc": "Freshen up after your workout."
+  },
+  {
+   "name": "Free parking",
+   "desc": "Garage, lot, street and on-site parking."
+  },
+  {
+   "name": "Accessibility",
+   "desc": "Wheelchair-accessible toilet and assisted listening devices."
+  }
+ ],
+ "faqs": [
+  {
+   "q": "I am a beginner. Can I join?",
+   "a": "Yes. Start light and ask a trainer to show you each machine."
+  },
+  {
+   "q": "What should I bring?",
+   "a": "Comfortable clothes, clean training shoes, a towel and water."
+  },
+  {
+   "q": "When is the gym open?",
+   "a": "Morning and evening, Monday to Saturday. Closed on Sunday."
+  },
+  {
+   "q": "How do I join?",
+   "a": "Call us or visit during opening hours."
+  },
+  {
+   "q": "Do you have online classes?",
+   "a": "Yes, as well as training at the gym. Call us for class timings."
+  },
+  {
+   "q": "Can women join?",
+   "a": "Yes. The gym is women-owned and welcomes everyone, including the LGBTQ+ community."
+  },
+  {
+   "q": "Is there parking?",
+   "a": "Yes, free parking is available."
+  },
+  {
+   "q": "Are there showers and Wi-Fi?",
+   "a": "Yes, we have a restroom, shower and free Wi-Fi."
+  },
+  {
+   "q": "Is the gym accessible?",
+   "a": "There is a wheelchair-accessible toilet and assisted listening devices. Call us about other needs."
+  },
+  {
+   "q": "Is there a joining fee or free trial?",
+   "a": "Call or visit us for the current fee, offers and trial options."
+  },
+  {
+   "q": "How often should a beginner train?",
+   "a": "Three days a week, with rest days in between, is a good start."
+  },
+  {
+   "q": "What should I eat before a workout?",
+   "a": "A light snack, such as a banana, about an hour before. Drink water too."
+  }
+ ],
+ "offers": [
+  {
+   "title": "Sample offer",
+   "badge": "New",
+   "text": "Edit this offer in the admin panel, then switch it on.",
+   "ctaLabel": "Ask us",
+   "expiresAt": "2027-03-31T18:29:00.000Z",
+   "showExpiry": true,
+   "active": false
+  }
+ ]
+}

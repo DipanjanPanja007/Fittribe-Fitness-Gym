@@ -1,0 +1,8 @@
+/* Change VALUES only: the admin panel uses these names. */
+:root{--bg:#14161f;--panel:#1f2230;--line:#383d52;--text:#f0ede6;--muted:#a9adbf;
+--accent:#ffc53d;--ink:#1d1500;--r:14px;--wrap:1120px;
+--red:#ff5a5f;--blue:#4c8dff;--green:#3ecf8e;
+--display:"Arial Black","Segoe UI Black",system-ui,sans-serif;
+--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+/* Picture shapes. Website and admin panel both use these. */
+:root{--ratio-gallery:4/3;--ratio-trainer:4/5}

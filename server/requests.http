@@ -1,0 +1,87 @@
+### Test every endpoint from VS Code: install the "REST Client" extension, then click "Send Request" above a request.
+### Run request 1 first. The login cookie is kept automatically for the others.
+@api = http://localhost:5000/api
+
+### 1. Log in
+POST {{api}}/auth/login
+Content-Type: application/json
+X-Requested-With: gym
+
+{ "email": "YOUR_ADMIN_EMAIL", "password": "YOUR_PASSWORD" }
+
+### Server and database health (no login needed)
+GET {{api}}/health
+
+### Everything as stored in the database
+GET {{api}}/content
+
+### What visitors currently see, and whether the last publish failed
+GET {{api}}/publish/status
+
+### Rebuild content.json and upload it now
+POST {{api}}/publish
+X-Requested-With: gym
+
+### Single-value sections: brand, contact, social, offer, about, rating, plansNote, schedule
+GET {{api}}/settings/rating
+
+###
+PUT {{api}}/settings/rating
+Content-Type: application/json
+X-Requested-With: gym
+
+{ "value": { "value": 4.5, "count": 37 } }
+
+###
+PUT {{api}}/settings/offer
+Content-Type: application/json
+X-Requested-With: gym
+
+{ "value": { "enabled": true, "text": "Test offer", "ctaLabel": "Ask on WhatsApp" } }
+
+### List features (same 5 requests for plans, trainers, timetable, facilities, faqs, reviews)
+GET {{api}}/plans
+
+### add one
+POST {{api}}/plans
+Content-Type: application/json
+X-Requested-With: gym
+
+{ "name": "Test plan", "price": "Rs 999", "per": "/month", "perks": ["Full access"], "popular": false }
+
+### change one (put a real id from the list above)
+PUT {{api}}/plans/PLAN_ID
+Content-Type: application/json
+X-Requested-With: gym
+
+{ "name": "Test plan 2", "price": "Rs 1099", "per": "/month", "perks": ["Full access"] }
+
+### delete one
+DELETE {{api}}/plans/PLAN_ID
+X-Requested-With: gym
+
+### save the whole ordered list at once (what the admin panel uses)
+PUT {{api}}/faqs
+Content-Type: application/json
+X-Requested-With: gym
+
+{ "items": [ { "q": "Test question?", "a": "Test answer." } ] }
+
+### Offer popups (max 5). expiresAt must be an ISO time (UTC). After it passes, the offer is deleted automatically.
+GET {{api}}/offers
+
+### add one
+POST {{api}}/offers
+Content-Type: application/json
+X-Requested-With: gym
+
+{ "title": "Festival offer", "badge": "20% OFF", "text": "Join this week and save.", "ctaLabel": "Claim on WhatsApp", "expiresAt": "2030-01-01T12:00:00.000Z", "showExpiry": true, "active": true }
+
+### Gallery (max 12). Photos are uploaded from the admin panel.
+GET {{api}}/gallery
+
+### Activity log (admins only). Filters: page, limit, by (email), area, from, to
+GET {{api}}/activity?page=1&limit=20
+
+### Team (admins only)
+GET {{api}}/staff

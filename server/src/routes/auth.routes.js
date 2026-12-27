@@ -1,0 +1,15 @@
+import { Router } from 'express';
+import { requireAuth } from '../middleware/auth.middleware.js';
+import { strictLimiter } from '../middleware/rateLimit.middleware.js';
+import * as auth from '../controllers/auth.controller.js';
+const router = Router();
+router.post('/login', strictLimiter, auth.login);
+router.post('/google', strictLimiter, auth.google);
+router.post('/refresh', auth.refresh);
+router.post('/logout', auth.logout);
+router.get('/me', requireAuth, auth.me);
+router.post('/forgot', strictLimiter, auth.forgot);
+router.post('/verify-code', strictLimiter, auth.verifyCode);
+router.post('/reset', strictLimiter, auth.reset);
+router.post('/set-password', strictLimiter, auth.setPassword);
+export default router;
