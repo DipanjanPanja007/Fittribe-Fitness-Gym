@@ -5,6 +5,7 @@ export default defineConfig(({ mode }) => {
     // Step 1: read client/.env ('' also loads names that don't start with VITE_)
     const env = loadEnv(mode, process.cwd(), '');
 
+
     // Step 2: pick the server. Without API_TARGET, the local server is used.
     const target = env.API_TARGET || 'http://localhost:5000';
 
