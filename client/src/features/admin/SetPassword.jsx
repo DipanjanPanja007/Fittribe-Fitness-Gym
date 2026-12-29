@@ -13,7 +13,7 @@ export default function SetPassword() {
   return (
     <form className="adm box" onSubmit={submit}>
       <h1>Set your password</h1>
-      <label>New password (10+ characters)<input type="password" required minLength="10" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" /></label>
+      <label>New password (5+ characters)<input type="password" required minLength="5" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" /></label>
       <button className="primary">Save password</button><p className="msg">{msg}</p>
     </form>
   );

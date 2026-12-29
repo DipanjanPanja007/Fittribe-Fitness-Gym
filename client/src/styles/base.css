@@ -190,3 +190,5 @@ dl>div{gap:12px}dd{margin:0}dd span{display:block;white-space:nowrap}
 /* top bar on phones: smaller name, button on one line */
 .nav .btn{white-space:nowrap}
 @media(max-width:700px){.nav .logo{font-size:.8rem;line-height:1.2}.nav .btn{padding:8px 12px;font-size:.75rem}}
+/* privacy page: at least one screen tall, so the Login link sits in its bottom-right corner */
+.legal-page{position:relative;box-sizing:border-box;min-height:100vh;min-height:100dvh;padding-bottom:40px}

@@ -1,7 +1,6 @@
 import { timingSafeEqual } from 'node:crypto';
 import Otp from '../models/Otp.js';
 import { sendMail } from './mailer.service.js';
-import { env } from '../config/env.js';
 import { codeBody } from './emailTemplate.js';
 import { code6, sha } from '../utils/crypto.js';
 import { httpErr } from '../utils/httpError.js';
@@ -15,7 +14,7 @@ export async function issueOtp(email, purpose, meta = {}) {
   await Otp.deleteMany({ email, purpose });
   await Otp.create({ email, purpose, meta, issues, windowStart: fresh ? old.windowStart : new Date(), codeHash: sha(code), validUntil: new Date(Date.now() + 10 * 60_000), expiresAt: new Date(Date.now() + 60 * 60_000) });
   const title = purpose === 'reset' ? 'Password reset code' : 'Email verification code';
-  await sendMail(email, { subject: title.toLowerCase(), title, text: `Your verification code is ${code}. It expires in 10 minutes.`, body: codeBody(code, `${env.ORIGINS[0]}/copy-code.html#${code}`) });
+  await sendMail(email, { subject: title.toLowerCase(), title, text: `Your verification code is ${code}. It expires in 10 minutes.`, body: codeBody(code) });
 }
 export async function checkOtp(email, purpose, code) {
   const d = await Otp.findOne({ email, purpose });

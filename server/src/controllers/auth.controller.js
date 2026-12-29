@@ -62,11 +62,15 @@ export async function logout(req, res) {
 
 export const me = (req, res) => res.json({ user: { email: req.user.email, role: req.user.role, name: req.user.name } });
 
-// Always answers the same, so attackers cannot learn which emails exist.
+// Forgot password, step 1: a code is sent ONLY to a registered, active admin or staff member.
+// The clear "not registered" message is the owner's choice. It does tell a stranger which emails are on the team,
+// so the rate limit on this route must stay.
 export async function forgot(req, res) {
   const b = forgotBody.parse(req.body);
-  const u = await User.findOne({ email: b.email, status: 'active' });
-  if (u) issueOtp(b.email, 'reset').catch(() => {}); // not awaited: same response time for known and unknown emails
+  const u = await User.findOne({ email: b.email });                                    // 1. is the email in the database?
+  if (!u) throw httpErr(404, 'This email is not registered as admin or staff.');       // 2. no -> message, no email sent
+  if (u.status !== 'active') throw httpErr(403, 'This account is disabled. Please contact an admin.');
+  await issueOtp(b.email, 'reset'); // 3. yes -> send the code (awaited, so a "wait" or email problem is shown too)
   res.json({ ok: true });
 }
 

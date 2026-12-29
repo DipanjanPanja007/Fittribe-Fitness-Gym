@@ -24,8 +24,6 @@ export default function Footer({ brand, contact, social = {} }) {
         {brand.badges && <ul className="badges">{brand.badges.split(',').map((b) => <li key={b}>{b.trim()}</li>)}</ul>}
         <p className="copy">© {new Date().getFullYear()} {brand.name}. All rights reserved. · <a href="/privacy">Privacy</a></p>
       </div>
-      {/* tiny, low-contrast corner link for admin and staff */}
-      <a className="staff-link" href="/admin" rel="nofollow">Login</a>
     </footer>
   );
 }

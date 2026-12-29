@@ -38,10 +38,10 @@ export default function Login({ onLogin }) {
     return () => s.remove();
   }, [mode, role]);
 
-  const sendCode = () => post('/auth/forgot', { email: f.email }); // always answers the same, so it never reveals which emails exist
+  const sendCode = () => post('/auth/forgot', { email: f.email }); // fails with a message if the email is not admin or staff
   const submit = {
     login: run(async () => { await post('/auth/login', { email: f.email, password: f.password, as: role }); onLogin(); }),
-    forgot: run(async () => { await sendCode(); go('code', 'If that email has an account, a 6-digit code was sent to it. It is valid for 10 minutes.'); }),
+    forgot: run(async () => { await sendCode(); go('code', 'A 6-digit code was sent to your email. It is valid for 10 minutes.'); }),
     code: run(async () => { // the server checks the code before any password box is shown
       const { token } = await post('/auth/verify-code', { email: f.email, code: f.code });
       setF({ ...f, token, code: '', password: '', confirm: '' });
@@ -54,7 +54,7 @@ export default function Login({ onLogin }) {
       go('login', 'Password changed. Please log in with the new password.');
     }),
   }[mode];
-  const resend = run(async () => { await sendCode(); setMsg('If that email has an account, a new code was sent. You can ask again after 1 minute.'); });
+  const resend = run(async () => { await sendCode(); setMsg('A new code was sent. You can ask again after 1 minute.'); });
 
   if (!role && mode === 'login') {
     return (
@@ -72,9 +72,9 @@ export default function Login({ onLogin }) {
       <h1>{mode === 'login' ? TITLE[role] : 'Reset password'}</h1>
       {mode === 'login' && <button type="button" className="link" onClick={() => { setRole(''); setMsg(''); }}>← Choose Admin or Staff</button>}
       {(mode === 'login' || mode === 'forgot') && <label>Email (your username)<input type="email" required value={f.email} onChange={set('email')} autoComplete="username" /></label>}
-      {mode === 'code' && <label>6-digit code from the email<input required value={f.code} onChange={set('code')} inputMode="numeric" maxLength="6" /></label>}
-      {(mode === 'login' || mode === 'reset') && <label>{mode === 'reset' ? 'New password (10+ characters)' : 'Password'}<input type="password" required minLength={mode === 'reset' ? 10 : 1} value={f.password} onChange={set('password')} autoComplete={mode === 'reset' ? 'new-password' : 'current-password'} /></label>}
-      {mode === 'reset' && <label>Retype new password<input type="password" required minLength="10" value={f.confirm} onChange={set('confirm')} autoComplete="new-password" /></label>}
+      {mode === 'code' && <label>6-digit code from the email<input required value={f.code} onChange={set('code')} inputMode="numeric" autoComplete="one-time-code" maxLength="6" /></label>}
+      {(mode === 'login' || mode === 'reset') && <label>{mode === 'reset' ? 'New password (5+ characters)' : 'Password'}<input type="password" required minLength={mode === 'reset' ? 5 : 1} value={f.password} onChange={set('password')} autoComplete={mode === 'reset' ? 'new-password' : 'current-password'} /></label>}
+      {mode === 'reset' && <label>Retype new password<input type="password" required minLength="5" value={f.confirm} onChange={set('confirm')} autoComplete="new-password" /></label>}
       <button className="primary">{{ login: 'Log in', forgot: 'Send code', code: 'Verify code', reset: 'Confirm' }[mode]}</button>
       {mode === 'login' && <button type="button" className="link" onClick={() => go('forgot')}>Forgot password?</button>}
       {mode === 'code' && <button type="button" className="link" onClick={resend}>Send a new code</button>}

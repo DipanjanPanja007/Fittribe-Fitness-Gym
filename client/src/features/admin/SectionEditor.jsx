@@ -48,7 +48,7 @@ export default function SectionEditor({ name, cfg, value, onSaved }) {
       if (isList(cfg)) setD(saved);
       onSaved(saved);
       // saved = stored in MongoDB. published = content.json updated for visitors.
-      setMsg(res.published ? `Saved and published (version ${res.version}). Visitors see it within a minute or two.` : res.warning);
+      setMsg(res.published ? 'Saved and published. Visitors see it within a minute or two.' : res.warning);
     } catch (e) { setMsg(e.message); }
   };
 

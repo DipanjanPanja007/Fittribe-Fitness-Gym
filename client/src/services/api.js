@@ -1,9 +1,19 @@
 const BASE = import.meta.env.VITE_API_URL || '/api';
+const WAKING = 'The server is waking up. Please try again after a minute or two.';
+
 async function call(path, o = {}) {
-  const r = await fetch(BASE + path, { method: o.method || 'GET', credentials: 'include', headers: { 'content-type': 'application/json', 'X-Requested-With': 'gym' }, body: o.body ? JSON.stringify(o.body) : undefined });
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw Object.assign(new Error((d.error || 'Request failed') + (d.fields?.length ? ` (${d.fields.join(', ')})` : '')), { status: r.status });
-  return d;
+  let r;
+  try {
+    r = await fetch(BASE + path, { method: o.method || 'GET', credentials: 'include', headers: { 'content-type': 'application/json', 'X-Requested-With': 'gym' }, body: o.body ? JSON.stringify(o.body) : undefined });
+  } catch { // no reply at all
+    throw new Error('Could not reach the server. Check your internet and try again after a minute or two.');
+  }
+  const d = await r.json().catch(() => null); // our API always answers in JSON; null = the host answered instead
+  if (r.ok && d) return d;
+  let msg = WAKING;
+  if (d?.error) msg = d.error + (d.fields?.length ? ` (${d.fields.join(', ')})` : '');       // a real message from our API
+  else if (r.status === 429 && r.headers.has('ratelimit-limit')) msg = 'Too many tries. Please wait 15 minutes.'; // our own limit
+  throw Object.assign(new Error(msg), { status: r.status });
 }
 
 

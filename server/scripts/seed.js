@@ -20,7 +20,7 @@ import { runMigrations } from '../src/services/migrations.service.js';
 await connectOrExit();
 const { ADMIN_EMAIL: email, ADMIN_PASSWORD: pw } = process.env;
 if (!email) { console.error('Set ADMIN_EMAIL in .env (the first admin)'); process.exit(1); }
-if (pw && pw.length < 10) { console.error('ADMIN_PASSWORD must be 10+ characters (or leave it empty)'); process.exit(1); }
+if (pw && pw.length < 5) { console.error('ADMIN_PASSWORD must be 5+ characters (or leave it empty)'); process.exit(1); }
 
 // 1. first admin
 if (!(await User.exists({ role: 'admin' }))) {
